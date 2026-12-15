@@ -21,3 +21,16 @@ document.addEventListener('DOMContentLoaded', function(){
     }
   });
 });
+(function () {
+  var lastFire = 0;
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="whatsapp.com/send"]');
+    if (!link) return;
+    var now = Date.now();
+    if (now - lastFire < 1000) return;
+    lastFire = now;
+    if (typeof fbq === 'function') {
+      fbq('track', 'Contact');
+    }
+  });
+})();
