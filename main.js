@@ -22,19 +22,19 @@ document.addEventListener('DOMContentLoaded', function(){
   });
 });
 
-/* Meta Pixel: evento Contact al hacer clic en cualquier enlace de WhatsApp */
-(function () {
-  if (window.__cneWhatsAppTracking) return;
-  window.__cneWhatsAppTracking = true;
-
-  document.addEventListener('click', function (e) {
-    var link = e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="whatsapp.com/send"]');
-    if (!link) return;
-    var now = Date.now();
-    if (window.__cneLastContact && now - window.__cneLastContact < 1000) return;
-    window.__cneLastContact = now;
-    if (typeof fbq === 'function') {
-      fbq('track', 'Contact');
-    }
-  });
-})();
+// PRUEBA TEMPORAL: bloque de Contact desactivado
+// (function () {
+//   if (window.__cneWhatsAppTracking) return;
+//   window.__cneWhatsAppTracking = true;
+//
+//   document.addEventListener('click', function (e) {
+//     var link = e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="whatsapp.com/send"]');
+//     if (!link) return;
+//     var now = Date.now();
+//     if (window.__cneLastContact && now - window.__cneLastContact < 1000) return;
+//     window.__cneLastContact = now;
+//     if (typeof fbq === 'function') {
+//       fbq('track', 'Contact');
+//     }
+//   });
+// })();
