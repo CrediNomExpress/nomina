@@ -21,6 +21,8 @@ document.addEventListener('DOMContentLoaded', function(){
     }
   });
 });
+
+/* Meta Pixel: evento Contact al hacer clic en cualquier enlace de WhatsApp */
 (function () {
   var lastFire = 0;
   document.addEventListener('click', function (e) {
