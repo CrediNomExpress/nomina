@@ -24,13 +24,15 @@ document.addEventListener('DOMContentLoaded', function(){
 
 /* Meta Pixel: evento Contact al hacer clic en cualquier enlace de WhatsApp */
 (function () {
-  var lastFire = 0;
+  if (window.__cneWhatsAppTracking) return;
+  window.__cneWhatsAppTracking = true;
+
   document.addEventListener('click', function (e) {
     var link = e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="whatsapp.com/send"]');
     if (!link) return;
     var now = Date.now();
-    if (now - lastFire < 1000) return;
-    lastFire = now;
+    if (window.__cneLastContact && now - window.__cneLastContact < 1000) return;
+    window.__cneLastContact = now;
     if (typeof fbq === 'function') {
       fbq('track', 'Contact');
     }
