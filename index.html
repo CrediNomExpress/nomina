@@ -341,16 +341,59 @@ src="https://www.facebook.com/tr?id=1771130073850410&ev=PageView&noscript=1"
       <p style="color:#cfe0f0;">🔒 Al enviar aceptas nuestro aviso de privacidad. Tus datos serán utilizados únicamente para evaluación crediticia.</p>
     </div>
     
-    <!-- ===== FORMULARIO HUBSPOT ===== -->
-    <div style="background:#fff;border-radius:16px;padding:30px;box-shadow:0 4px 20px rgba(0,0,0,0.1);">
-      <div class="hs-form-frame" data-region="na1" data-form-id="e3d33ce1-05ed-4b65-8d20-032bb84ae0b3" data-portal-id="51668399"></div>
-      <p style="font-size:0.75rem;color:#6b7a8a;margin-top:12px;text-align:center;">
-        🔒 Tus datos están protegidos conforme a nuestro <a href="#" style="color:#1a73e8;">Aviso de Privacidad</a>.
-      </p>
-    </div>
+    
+<!-- ===== FORMULARIO HUBSPOT ===== -->
+<div style="background:#fff;border-radius:16px;padding:30px;box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+
+  <div
+    class="hs-form-frame"
+    data-region="na1"
+    data-form-id="e3d33ce1-05ed-4b65-8d20-032bb84ae0b3"
+    data-portal-id="51668399">
   </div>
-</section>
+
+  <p style="font-size:0.75rem;color:#6b7a8a;margin-top:12px;text-align:center;">
+    🔒 Tus datos están protegidos conforme a nuestro
+    <a href="#" style="color:#1a73e8;">Aviso de Privacidad</a>.
+  </p>
+
+</div>
+
+<!-- ===== META PIXEL: EVENTO LEAD HUBSPOT ===== -->
+<script>
+(function () {
+
+  if (window.__hubspotMetaLeadListener) return;
+  window.__hubspotMetaLeadListener = true;
+
+  window.addEventListener(
+    'hs-form-event:on-submission:success',
+    function (event) {
+
+      var detail = event.detail || {};
+
+      if (
+        detail.formId !==
+        'e3d33ce1-05ed-4b65-8d20-032bb84ae0b3'
+      ) {
+        return;
+      }
+
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead');
+        console.log('Meta Pixel: Lead enviado desde HubSpot');
+      }
+
+    }
+  );
+
+})();
+</script>
+
+<!-- ===== CARGAR FORMULARIO HUBSPOT ===== -->
 <script src="https://js.hsforms.net/forms/embed/51668399.js" defer></script>
+<!-- ===== FIN FORMULARIO HUBSPOT ===== -->
+
 
 <footer class="site" id="contacto">
   <div class="container">
